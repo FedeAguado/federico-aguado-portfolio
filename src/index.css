@@ -1,5 +1,71 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+  --paper: #151715;
+  --surface: #1d201d;
+  --line: #393e37;
+  --ink: #f1f0e9;
+  --body: #c2c6bd;
+  --muted: #a4ad9e;
+  --accent: #c5d5aa;
+  --accent-ink: #1b231a;
+  --sans: Manrope, system-ui, sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --gutter: clamp(1rem, 5vw, 4rem);
+  --header-height: 4.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 100%/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
+  scroll-padding-top: calc(var(--header-height) + 0.75rem);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, p, ul, dl, dd, figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  a {
+    transition: color 140ms, background-color 140ms, border-color 140ms;
+  }
 }

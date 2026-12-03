@@ -1,178 +1,74 @@
+import { ArrowUpRight } from 'lucide-react'
+import { Section } from './Section'
+import { TechList } from './TechList'
 
-import { useState } from "react";
-import {
-  Code2,
-  ExternalLink,
-  FolderGit2,
-  Layers3,
-} from "lucide-react";
+const livePortfolio = new URL('https://fedeaguado.vercel.app/')
+const originalScreenshot = '/images/developer-deck.webp'
 
-type ProjectId = "aula" | "deck";
-
-interface Project {
-  title: string;
-  category: string;
-  status: string;
-  description: string;
-  contributions: string[];
-  technologies: string[];
-  repositoryUrl?: string;
-}
-
-const projects: Record<ProjectId, Project> = {
-  aula: {
-    title: "Aula Circular",
-    category: "Team Project · Educa360",
-    status: "In development",
-    description:
-      "A collaborative web application for lending and exchanging educational resources.",
-    contributions: [
-      "Implemented REST API endpoints and PostgreSQL logic for reservations, handovers and cancellations.",
-      "Added backend support for incident reporting and retiring affected resources.",
-      "Verified API and database behavior through integration tests, including transaction rollbacks.",
-    ],
-    technologies: [
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "REST APIs",
-      "Integration Testing",
-    ],
-    // Add a public repository URL here when ready.
-    repositoryUrl: "",
+const projects = [
+  {
+    name: 'Aula Circular',
+    category: 'Team project · Educa360',
+    description: 'A collaborative web app that lets educators lend and exchange teaching materials.',
+    contribution: 'I wrote the API endpoints and PostgreSQL logic for reservations, handovers and incident reports. I used integration tests to check cancellation rules and transaction rollbacks.',
+    technologies: ['Node.js', 'Express', 'PostgreSQL', 'Integration testing'],
+    image: {
+      src: '/images/aula-workflow.svg',
+      alt: 'Loan workflow diagram: a reservation leads to a handover or a cancellation.',
+      width: 480,
+      height: 290,
+    },
+    links: [],
   },
-
-  deck: {
-    title: "Developer Deck",
-    category: "Personal Project",
-    status: "In development",
-    description:
-      "Developer Deck is a personal portfolio inspired by my love for collective cards games. I wanted to create something that reflects both my passion for programming and my interests outside of it, turning a developer portfolio into a more personal and interactive experience.",
-    contributions: [
-      "Built a component-based interface using React and TypeScript.",
-      "Created interactive cards with animated selection and transitions.",
-      "Designed a responsive fantasy-themed interface to showcase my professional journey.",
+  {
+    name: 'Developer Deck',
+    category: 'Personal project',
+    description: 'My original portfolio, inspired by collectible card games. Each of its five illustrated cards opened a different part of my profile.',
+    contribution: 'I built a responsive card layout in React and TypeScript and used Motion to animate card selection and the transitions into each detail panel.',
+    technologies: ['React', 'TypeScript', 'Vite', 'CSS', 'Motion'],
+    image: {
+      src: originalScreenshot,
+      alt: 'The original Developer Deck interface, with five illustrated cards spread across a tavern table.',
+      width: 960,
+      height: 579,
+    },
+    links: [
+      { label: 'GitHub', href: 'https://github.com/FedeAguado/developer-deck/tree/9e62332f329e15c0b6d50b5e2de8e352151c0636' },
+      // When this redesign takes over the live domain, link to the original interface instead of back to this page.
+      window.location.origin === livePortfolio.origin
+        ? { label: 'Original screenshot', href: originalScreenshot }
+        : { label: 'Live demo', href: livePortfolio.href },
     ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "CSS",
-      "Motion",
-    ],
-    repositoryUrl: "",
   },
-};
+]
 
 export function Projects() {
-  const [activeProject, setActiveProject] =
-    useState<ProjectId>("aula");
-
-  const project = projects[activeProject];
-
   return (
-    <article className="projects-section">
-      <h2>Things I've Built</h2>
-
-      <p className="projects-intro">
-        A selection of projects where I've
-        put my knowledge into practice.
-      </p>
-
-      <nav
-        className="projects-tabs"
-        aria-label="Choose a project"
-      >
-        <button
-          type="button"
-          className={`projects-tab ${
-            activeProject === "aula"
-              ? "projects-tab--active"
-              : ""
-          }`}
-          aria-pressed={activeProject === "aula"}
-          onClick={() => setActiveProject("aula")}
-        >
-          <Code2 aria-hidden="true" />
-          Aula Circular
-        </button>
-
-        <button
-          type="button"
-          className={`projects-tab ${
-            activeProject === "deck"
-              ? "projects-tab--active"
-              : ""
-          }`}
-          aria-pressed={activeProject === "deck"}
-          onClick={() => setActiveProject("deck")}
-        >
-          <Layers3 aria-hidden="true" />
-          Developer Deck
-        </button>
-      </nav>
-
-      <section className="project-content">
-        <div className="project-heading">
-          <div>
-            <span className="project-category">
-              {project.category}
-            </span>
-            <h3>{project.title}</h3>
-          </div>
-
-          <span className="project-status">
-            {project.status}
-          </span>
-        </div>
-
-        <p className="project-description">
-          {project.description}
-        </p>
-
-        <div className="project-contributions">
-          <div className="project-subheading">
-            <FolderGit2 aria-hidden="true" />
-            <h4>
-              {activeProject === "aula"
-                ? "My Contributions"
-                : "Features & Development"}
-            </h4>
-          </div>
-
-          <ul>
-            {project.contributions.map(
-              (contribution) => (
-                <li key={contribution}>
-                  {contribution}
-                </li>
-              )
-            )}
-          </ul>
-        </div>
-
-        <h4 className="project-tech-title">
-          Technologies Used
-        </h4>
-
-        <div className="project-technologies">
-          {project.technologies.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </div>
-
-        {project.repositoryUrl && (
-          <a
-            className="project-link"
-            href={project.repositoryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Repository
-            <ExternalLink aria-hidden="true" />
-          </a>
-        )}
-      </section>
-    </article>
-  );
+    <Section id="projects" title="Projects" wide>
+      <div className="project-grid">
+        {projects.map((project) => (
+          <article className="project" key={project.name}>
+            <img className="project-image" {...project.image} loading="lazy" decoding="async" />
+            <div className="project-copy">
+              <p className="eyebrow">{project.category}</p>
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
+              <h4>My contribution</h4>
+              <p>{project.contribution}</p>
+              <TechList items={project.technologies} />
+              {project.links.length > 0 && (
+                <div className="project-links">
+                  {project.links.map(({ label, href }) => (
+                    <a className="text-link" key={label} href={href} aria-label={`${project.name}: ${label}`}>
+                      {label} <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  )
 }
