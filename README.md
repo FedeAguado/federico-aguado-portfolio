@@ -16,6 +16,6 @@ npm run dev
 | Site | Production branch | Vercel project |
 | --- | --- | --- |
 | [Federico Aguado — professional portfolio](https://fedeaguado.vercel.app/) | `main` | `developer-deck` |
-| [Developer Deck — Interactive Card Portfolio](https://developer-deck-demo.vercel.app/) | [`developer-deck-original`](https://github.com/FedeAguado/developer-deck/tree/developer-deck-original) | `developer-deck-demo` |
+| [Developer Deck — Interactive Card Portfolio](https://developer-deck-demo.vercel.app/) | [`developer-deck-original`](https://github.com/FedeAguado/federico-aguado-portfolio/tree/developer-deck-original) | `developer-deck-demo` |
 
 The second site preserves the original five-card interface, artwork and animations.

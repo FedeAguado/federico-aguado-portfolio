@@ -512,6 +512,110 @@
   padding-top: 0.35rem;
 }
 
+.aula-project {
+  grid-column: 1 / -1;
+}
+
+.aula-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: 1rem;
+}
+
+.aula-gallery {
+  container-type: inline-size;
+}
+
+.aula-gallery-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.aula-gallery-heading h4, .aula-details > h4:first-child {
+  margin-top: 0;
+}
+
+.aula-screen {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.aula-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.aula-gallery figcaption {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding-block: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.aula-gallery figcaption .eyebrow {
+  color: var(--accent);
+  align-self: baseline;
+}
+
+.aula-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.aula-thumbnails button {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--body);
+  font: 600 0.76rem/1.4 var(--sans);
+  cursor: pointer;
+}
+
+.aula-thumbnails img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.aula-thumbnails button:hover {
+  border-color: var(--muted);
+}
+
+.aula-thumbnails button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+@container (max-width: 29rem) {
+  .aula-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 55rem) {
+  .aula-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .skill-row {
   display: grid;
   grid-template-columns: minmax(10.5rem, 0.9fr) minmax(0, 1.5fr);
