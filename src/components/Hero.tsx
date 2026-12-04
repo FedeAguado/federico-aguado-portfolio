@@ -1,5 +1,6 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Download, Globe2, MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, Download, Globe2, MapPin } from 'lucide-react'
 import { contact } from '../data/portfolio'
+import { ProfessionalLinks } from './ProfessionalLinks'
 
 export function Hero() {
   return (
@@ -44,9 +45,7 @@ export function Hero() {
       <div className="hero-details">
         <span><MapPin aria-hidden="true" /> Málaga, Spain</span>
         <span><Globe2 aria-hidden="true" /> Open to relocation</span>
-        <a className="text-link" href={contact.github}>
-          GitHub <ArrowUpRight aria-hidden="true" />
-        </a>
+        <div className="hero-socials"><ProfessionalLinks /></div>
       </div>
     </section>
   )

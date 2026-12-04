@@ -1,5 +1,6 @@
 import { ArrowUpRight, Download } from 'lucide-react'
 import { contact } from '../data/portfolio'
+import { ProfessionalLinks } from './ProfessionalLinks'
 import { Section } from './Section'
 
 export function Contact() {
@@ -14,7 +15,7 @@ export function Contact() {
         {contact.email} <ArrowUpRight aria-hidden="true" />
       </a>
       <div className="contact-links">
-        <a className="text-link" href={contact.github}>GitHub <ArrowUpRight aria-hidden="true" /></a>
+        <ProfessionalLinks />
         <a className="text-link" href={contact.cv} download>Download CV <Download aria-hidden="true" /></a>
       </div>
     </Section>

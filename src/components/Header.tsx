@@ -45,9 +45,9 @@ export function Header() {
   return (
     <header className="masthead" ref={header}>
       <div className="container masthead-inner">
-        <a className="brand" href="#top" aria-label="Developer Deck — back to top">
+        <a className="brand" href="#top" aria-label="Federico Aguado — back to top">
           <img src="/favicon.svg" width="34" height="34" alt="" />
-          <span>Developer Deck</span>
+          <span>Federico Aguado</span>
         </a>
         <nav className="site-nav" aria-label="Portfolio sections">
           {Object.entries(sections).map(([id, section]) => (
