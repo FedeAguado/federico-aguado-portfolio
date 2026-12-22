@@ -2,7 +2,6 @@
 import {
   Mail,
   Code2,
-  FileText,
   ArrowUpRight,
   MapPin,
   Globe2,
@@ -23,14 +22,6 @@ const contactLinks = [
     description: "Explore my code and repositories",
     href: "https://github.com/FedeAguado",
     icon: Code2,
-    external: true,
-  },
-  {
-    id: "resume",
-    title: "My Resume",
-    description: "View or download my CV",
-    href: "/files/Federico_Aguado_CV.pdf",
-    icon: FileText,
     external: true,
   },
 ];
